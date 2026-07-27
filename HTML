@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Playlist 🤍</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#111;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+.player{
+width:340px;
+padding:20px;
+border-radius:25px;
+background:#1b1b1b;
+box-shadow:0 10px 30px rgba(0,0,0,.4);
+text-align:center;
+}
+
+#cover{
+width:100%;
+border-radius:20px;
+aspect-ratio:1;
+object-fit:cover;
+box-shadow:0 10px 25px rgba(0,0,0,.5);
+}
+
+h2{
+margin-top:20px;
+}
+
+p{
+margin-top:5px;
+color:#aaa;
+}
+
+input[type=range]{
+width:100%;
+margin:20px 0;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:18px;
+}
+
+button{
+width:60px;
+height:60px;
+border:none;
+border-radius:50%;
+font-size:22px;
+cursor:pointer;
+}
+
+#play{
+background:#1DB954;
+color:white;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="player">
+
+<img id="cover">
+
+<h2 id="title"></h2>
+
+<p id="artist"></p>
+
+<input type="range" id="progress" value="0">
+
+<div class="buttons">
+
+<button id="prev">⏮</button>
+
+<button id="play">▶</button>
+
+<button id="next">⏭</button>
+
+</div>
+
+<audio id="audio"></audio>
+
+</div>
+
+<script>
+
+const songs=[
+
+{
+title:"Lovers Rock",
+artist:"TV Girl",
+file:"music/Lovers Rock.mp3",
+art:"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/3d/09/0c/3d090c87-f02b-3c3c-cedf-603cc900082f/888174780955_cover.jpg/600x600bb.jpg"
+},
+
+{
+title:"Pluto Projector",
+artist:"Rex Orange County",
+file:"music/Pluto Projector.mp3",
+art:"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e3/af/48/e3af4809-2a90-38c3-c485-44ae6471f75b/886447950241.jpg/600x600bb.jpg"
+}
+
+];
+
+let current=0;
+
+const audio=document.getElementById("audio");
+const cover=document.getElementById("cover");
+const title=document.getElementById("title");
+const artist=document.getElementById("artist");
+const play=document.getElementById("play");
+const progress=document.getElementById("progress");
+
+function loadSong(i){
+
+audio.src=songs[i].file;
+
+cover.src=songs[i].art;
+
+title.innerHTML=songs[i].title;
+
+artist.innerHTML=songs[i].artist;
+
+}
+
+loadSong(current);
+
+play.onclick=()=>{
+
+if(audio.paused){
+
+audio.play();
+
+play.innerHTML="⏸";
+
+}else{
+
+audio.pause();
+
+play.innerHTML="▶";
+
+}
+
+}
+
+next.onclick=()=>{
+
+current++;
+
+if(current>=songs.length) current=0;
+
+loadSong(current);
+
+audio.play();
+
+play.innerHTML="⏸";
+
+}
+
+prev.onclick=()=>{
+
+current--;
+
+if(current<0) current=songs.length-1;
+
+loadSong(current);
+
+audio.play();
+
+play.innerHTML="⏸";
+
+}
+
+audio.ontimeupdate=()=>{
+
+progress.max=audio.duration||0;
+
+progress.value=audio.currentTime;
+
+}
+
+progress.oninput=()=>{
+
+audio.currentTime=progress.value;
+
+}
+
+audio.onended=()=>{
+
+current++;
+
+if(current>=songs.length) current=0;
+
+loadSong(current);
+
+audio.play();
+
+}
+
+</script>
+
+</body>
+</html>
